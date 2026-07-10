@@ -22,3 +22,14 @@ services:
       ME_CONFIG_MONGODB_SERVER: mongodb
     depends_on:
       - mongodb
+
+  node-app:
+    build: .
+    container_name: node-app
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URI=mongodb://admin:admin123@mongodb:27017/docker-nodejs?authSource=admin
+      - NODE_ENV=development
+    depends_on:
+      - mongodb
