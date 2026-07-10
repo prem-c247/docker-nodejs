@@ -1,0 +1,69 @@
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - firstName
+        - lastName
+        - email
+        - username
+        - password
+      properties:
+        id:
+          type: string
+          description: Auto-generated MongoDB ID
+          example: 60d21b4667d0d8992e610c85
+        firstName:
+          type: string
+          description: User's first name
+          example: John
+        lastName:
+          type: string
+          description: User's last name
+          example: Doe
+        email:
+          type: string
+          format: email
+          description: User's email (must be unique)
+          example: john.doe@example.com
+        username:
+          type: string
+          description: Unique username
+          example: johndoe
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp of registration
+          example: 2026-07-10T15:30:00Z
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp of last update
+          example: 2026-07-10T15:30:00Z
+
+    UserCreateInput:
+      type: object
+      required:
+        - firstName
+        - lastName
+        - email
+        - username
+        - password
+      properties:
+        firstName:
+          type: string
+          example: John
+        lastName:
+          type: string
+          example: Doe
+        email:
+          type: string
+          format: email
+          example: john.doe@example.com
+        username:
+          type: string
+          example: johndoe
+        password:
+          type: string
+          format: password
+          example: securepass123

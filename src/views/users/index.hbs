@@ -1,0 +1,90 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <h1>User<span>Portal</span></h1>
+    </div>
+    <p class="subtitle">Practice Node.js & MongoDB Integration UI</p>
+  </header>
+
+  <main class="app-content">
+    <!-- Left Side: Registration Form -->
+    <section class="form-section card">
+      <div class="card-header">
+        <h2>Create New User</h2>
+        <p>Register a new account in the database</p>
+      </div>
+      
+      <form id="userForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName" required placeholder="John">
+            <span class="error-msg">First name is required</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+            <span class="error-msg">Last name is required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+          <span class="error-msg">Please enter a valid email</span>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required placeholder="johndoe">
+          <span class="error-msg">Username must be at least 3 characters</span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="••••••••" minlength="6">
+          <span class="error-msg">Password must be at least 6 characters</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span class="btn-text">Create User</span>
+          <span class="spinner"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Side: User List -->
+    <section class="list-section card">
+      <div class="card-header list-header">
+        <div>
+          <h2>Registered Users</h2>
+          <p>Live data fetched from MongoDB</p>
+        </div>
+        <button id="refreshBtn" class="btn btn-secondary" title="Refresh User List">
+          <span class="refresh-icon">🔄</span>
+        </button>
+      </div>
+
+      <div class="user-list-wrapper">
+        <div id="loadingState" class="state-container hidden">
+          <div class="pulse-loader"></div>
+          <p>Fetching users...</p>
+        </div>
+
+        <div id="emptyState" class="state-container {{#if users.length}}hidden{{/if}}">
+          <span class="empty-icon">👥</span>
+          <h3>No Users Found</h3>
+          <p>Get started by creating a user with the form.</p>
+        </div>
+
+        <div id="userList" class="user-list">
+          {{#each users}}
+            {{> userCard this}}
+          {{/each}}
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
