@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch('/users', {
+      const response = await fetch('/api/v1/users', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -72,8 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
     showLoading(true);
     
     try {
-      const response = await fetch('/users');
-      const users = await response.json();
+      const response = await fetch('/api/v1/users');
+      const body = await response.json();
+
+      // API now returns { source: "cache"|"database", data: [...] }
+      // Fall back to body itself if it's a plain array (backward compat)
+      const users = Array.isArray(body) ? body : body.data;
+      const source = body.source || 'database';
+
+      console.log(`[${source.toUpperCase()}]`, users);
 
       if (response.ok) {
         renderUsers(users);
@@ -110,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
       userCard.innerHTML = `
         <div class="avatar">${initials}</div>
         <div class="user-info">
-          <div class="user-name">${escapeHTML(user.firstname)} ${escapeHTML(user.lastname)}</div>
+          <div class="user-name">${escapeHTML(user.firstName)} ${escapeHTML(user.lastName)}</div>
           <div class="user-username">@${escapeHTML(user.username)}</div>
           <div class="user-email">${escapeHTML(user.email)}</div>
         </div>

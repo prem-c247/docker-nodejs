@@ -1,31 +1,70 @@
-const express = require('express');
-const dotenv = require('dotenv');
-const connectDB = require('./config/db');
-const userRoutes = require('./routes/userRoutes');
+import express from 'express';
+import path, { dirname } from 'path';
+import { fileURLToPath } from 'url';
+import { engine } from 'express-handlebars';
+import swaggerUi from 'swagger-ui-express';
 
-// Load environment variables from .env file
-dotenv.config();
+import config from './src/config/app.config.js';
+import connectDB from './src/config/db.js';
+import { connectRedis } from './src/config/redis.js';
+import swaggerSpec from './src/docs/swagger.js';
 
-// Initialize the Express app
+// Middlewares
+import * as requestLogger from './src/middlewares/requestLogger.middleware.js';
+import notFound from './src/middlewares/notFound.middleware.js';
+import errorHandler from './src/middlewares/errorHandler.middleware.js';
+
+// Routes
+import webRoutes from './src/routes/web/index.js';
+import apiRoutes from './src/routes/api/index.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// Initialize MongoDB & Redis Connections
+connectDB();
+connectRedis();
+
 const app = express();
 
-// Middleware to parse incoming JSON request bodies
+// Set up Handlebars View Engine
+app.engine('hbs', engine({
+  extname: '.hbs',
+  defaultLayout: 'main',
+  layoutsDir: path.join(__dirname, 'src/views/layouts'),
+  partialsDir: path.join(__dirname, 'src/views/partials')
+}));
+app.set('view engine', 'hbs');
+app.set('views', path.join(__dirname, 'src/views'));
+
+// Parsing incoming JSON request bodies
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Establish MongoDB connection
-// Handled by our db.js config file using mongoose
-connectDB();
+// Serve static assets from public directory
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Serve static assets from the public directory
-app.use(express.static('public'));
+// Integrate Morgan Request Logger using Winston streams
+app.use(requestLogger.successHandler);
+app.use(requestLogger.errorHandler);
 
-// Register User routes under the '/users' endpoint
-app.use('/users', userRoutes);
+// Swagger Documentation Route
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-// Determine the port (fallback to 3000 if not specified in .env)
-const PORT = process.env.PORT || 3000;
+// Mount Web/HTML Views
+app.use('/', webRoutes);
 
-// Start listening for requests
-app.listen(PORT, () => {
-  console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+// Mount API & Health Endpoints
+app.use('/', apiRoutes);
+
+// Handle 404 Route Not Found
+app.use(notFound);
+
+// Global Error Handler Middleware
+app.use(errorHandler);
+
+// Start Server
+app.listen(config.port, () => {
+  console.log(`Server running in ${config.env} mode on port ${config.port}`);
+  console.log(`Swagger docs available at http://localhost:${config.port}/api-docs`);
 });
