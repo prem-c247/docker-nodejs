@@ -27,6 +27,7 @@
 - Cache logic lives in `src/services/cache.service.js` only
 - Controllers and repositories never call Redis directly
 - Cache key format: `resource:identifier` (e.g., `users:all`, `users:123`)
+- **Centralized Keys:** All cache keys must be defined under `src/constants/cacheKeys.js` to avoid magic constants in services.
 
 ## Swagger — MANDATORY for every route
 - Every route MUST have a `@swagger` JSDoc block

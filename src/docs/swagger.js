@@ -25,8 +25,8 @@ const options = {
   },
   // Load JSDoc route annotations and external yaml schemas
   apis: [
-    path.join(__dirname, '../routes/v1/*.js'),
-    path.join(__dirname, '../routes/*.js'),
+    path.join(__dirname, '../routes/api/v1/*.js'),
+    path.join(__dirname, '../routes/api/*.js'),
     path.join(__dirname, './components/*.yaml')
   ]
 };

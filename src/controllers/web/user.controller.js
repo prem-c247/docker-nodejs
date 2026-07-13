@@ -1,5 +1,5 @@
-import * as userService from '../services/user.service.js';
-import asyncHandler from '../utils/asyncHandler.js';
+import * as userService from '../../services/user.service.js';
+import asyncHandler from '../../utils/asyncHandler.js';
 
 /**
  * Render the main user management dashboard page.

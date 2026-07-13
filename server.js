@@ -15,9 +15,8 @@ import notFound from './src/middlewares/notFound.middleware.js';
 import errorHandler from './src/middlewares/errorHandler.middleware.js';
 
 // Routes
-import webRoutes from './src/routes/web.routes.js';
-import v1Routes from './src/routes/v1/index.js';
-import healthRoutes from './src/routes/health.routes.js';
+import webRoutes from './src/routes/web/index.js';
+import apiRoutes from './src/routes/api/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -55,11 +54,8 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Mount Web/HTML Views
 app.use('/', webRoutes);
 
-// Mount Health Check endpoint
-app.use('/health', healthRoutes);
-
-// Mount API v1 namespaces
-app.use('/api/v1', v1Routes);
+// Mount API & Health Endpoints
+app.use('/', apiRoutes);
 
 // Handle 404 Route Not Found
 app.use(notFound);

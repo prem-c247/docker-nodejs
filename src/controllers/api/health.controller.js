@@ -1,4 +1,4 @@
-import { collectHealthData } from '../services/health.service.js';
+import { collectHealthData } from '../../services/health.service.js';
 
 /**
  * Controller to handle the live health check dashboard and API.

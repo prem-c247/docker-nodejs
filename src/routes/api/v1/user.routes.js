@@ -1,8 +1,8 @@
 import express from 'express';
 const router = express.Router();
-import { getUsers, createUser } from '../../controllers/user.controller.js';
-import validate from '../../middlewares/validate.middleware.js';
-import * as userValidation from '../../validations/user.validation.js';
+import { getUsers, createUser } from '../../../controllers/api/user.controller.js';
+import validate from '../../../middlewares/validate.middleware.js';
+import * as userValidation from '../../../validations/user.validation.js';
 
 /**
  * @swagger

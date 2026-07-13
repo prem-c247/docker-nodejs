@@ -31,14 +31,16 @@
 All code lives under `src/`:
 ```
 src/config          ← DB, Redis, env config
-src/constants       ← httpStatus.js, messages.js
-src/controllers     ← Thin orchestrators only
+src/constants       ← httpStatus.js, messages.js, cacheKeys.js
+src/controllers/api ← Thin JSON API orchestrators
+src/controllers/web ← Thin HTML view orchestrators (Handlebars)
 src/docs            ← Swagger base config + component schemas
 src/enums           ← Status values, roles, type constants
 src/middlewares     ← errorHandler, notFound, requestLogger
 src/models          ← Mongoose schemas
 src/repositories    ← ALL DB queries (swap here for Prisma)
-src/routes/v1       ← Versioned route files
+src/routes/api      ← JSON API routes (including v1 namespaces, health check)
+src/routes/web      ← HTML view routes
 src/services        ← Business logic
 src/utils           ← asyncHandler, apiResponse, logger
 src/validations     ← Joi schemas
